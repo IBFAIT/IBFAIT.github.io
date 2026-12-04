@@ -100,12 +100,14 @@ h2 {
   font-size: 2.125rem;
   margin-top: 3rem;
   margin-bottom: 1rem;
+  line-height: 1.2;
 }
 h3 {
   font-size: 1.5rem;
   margin-top: 1.75rem;
   margin-bottom: 0.5rem;
   font-weight: 500;
+  line-height: 1.3;
 }
 h4 {
   font-size: 1rem;
@@ -114,6 +116,7 @@ h4 {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
+  line-height: 1.4;
 }
 
 p {
@@ -225,7 +228,6 @@ nav.primary {
   border: none;
   cursor: pointer;
   font-family: var(--font-body);
-  letter-spacing: 0.01em;
   transition:
     color 150ms ease,
     background 150ms ease;
@@ -281,6 +283,7 @@ nav.primary {
   color: var(--label);
   margin-bottom: 1.5rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 /* Page Sections */
@@ -332,7 +335,6 @@ nav.primary {
   border: 1px solid transparent;
   cursor: pointer;
   transition: all 150ms ease;
-  letter-spacing: 0.01em;
   text-decoration: none;
 }
 .btn-primary {
@@ -401,7 +403,6 @@ nav.primary {
   margin-top: 0;
   font-size: 2.125rem;
   font-weight: 500;
-  line-height: 1.1;
 }
 .spec-header h2 em {
   color: var(--label);
@@ -411,7 +412,7 @@ nav.primary {
   color: var(--ink);
   margin-bottom: 0;
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 /* Schwerpunkte-Grid (sekundär — andere Indikationen) */
@@ -458,7 +459,8 @@ nav.primary {
 }
 .schwerpunkt h3 {
   margin: 0 0 0.5rem 0;
-  font-size: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 .schwerpunkt p {
   font-size: 1rem;
@@ -471,7 +473,6 @@ nav.primary {
   font-size: 0.875rem;
   color: var(--primary);
   font-weight: 600;
-  letter-spacing: 0.02em;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -504,6 +505,7 @@ nav.primary {
   text-transform: uppercase;
   font-weight: 600;
   padding-top: 0.5rem;
+  line-height: 1.4;
 }
 .content-aside .label {
   border-top: 2px solid var(--accent);
@@ -537,12 +539,14 @@ nav.primary {
 }
 .step-content h3 {
   margin: 0 0 0.5rem 0;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 .step-content p {
   margin-bottom: 0;
   font-size: 1rem;
   color: var(--ink);
+  line-height: 1.5;
 }
 
 /* Pricing card */
@@ -576,8 +580,9 @@ nav.primary {
 }
 .price-card h3 {
   margin: 0 0 0.75rem 0;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 500;
+  line-height: 1.3;
 }
 .price-card .price {
   font-family: var(--font-display);
@@ -585,13 +590,16 @@ nav.primary {
   font-weight: 500;
   color: inherit;
   margin: 1rem 0 0.5rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 .price-card .price small {
   font-size: 0.875rem;
   font-family: var(--font-body);
   color: var(--ink);
   font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 .price-card.featured .price small {
   color: var(--bg);
@@ -618,11 +626,13 @@ nav.primary {
   margin: 0 0 0.25rem;
   font-size: 1.5rem;
   font-weight: 500;
+  line-height: 1.25;
 }
 .team-card .role {
   color: var(--ink);
   font-size: 1rem;
   margin-bottom: 1.5rem;
+  line-height: 1.5;
 }
 
 /* CV-Table */
@@ -631,6 +641,7 @@ nav.primary {
   border-collapse: collapse;
   font-size: 1rem;
   margin-top: 0.5rem;
+  line-height: 1.5;
 }
 .cv-table caption {
   font-family: var(--font-body);
@@ -643,6 +654,7 @@ nav.primary {
   margin-bottom: 0.6rem;
   font-weight: 600;
   caption-side: top;
+  line-height: 1.4;
 }
 .cv-table caption:first-child {
   margin-top: 0;
@@ -661,6 +673,8 @@ nav.primary {
   width: 90px;
   white-space: nowrap;
   padding-right: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
 }
 .cv-table td {
   color: var(--ink);
@@ -718,8 +732,7 @@ nav.primary {
 .membership-name {
   font-size: 0.875rem;
   color: var(--ink);
-  line-height: 1.35;
-  letter-spacing: 0.01em;
+  line-height: 1.5;
 }
 
 /* Werte-Statement / Quote Block */
@@ -744,11 +757,12 @@ nav.primary {
   color: var(--accent-on-dark);
   margin-bottom: 1.5rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 .value-statement p {
   font-family: var(--font-display);
   color: var(--surface);
-  font-weight: 400;
+  font-weight: 500;
   margin-bottom: 1.25rem;
   max-width: none;
   font-size: 1.375rem;
@@ -781,7 +795,7 @@ nav.primary {
 }
 .arbeitshaltung p {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
   margin-bottom: 0.75rem;
   max-width: none;
   font-size: 1.375rem;
@@ -805,6 +819,7 @@ nav.primary {
   color: var(--ink);
   margin-block: 1.5rem;
   max-width: var(--measure);
+  line-height: 1.5;
 }
 .notice strong {
   color: var(--primary);
@@ -831,16 +846,18 @@ nav.primary {
   margin-bottom: 0.3rem;
   margin-top: 1.25rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 .contact-block dt:first-child {
   margin-top: 0;
 }
 .contact-block dd {
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 500;
   color: var(--primary);
   margin-bottom: 0.5rem;
+  line-height: 1.4;
 }
 .contact-block dd a {
   color: var(--primary);
@@ -858,6 +875,7 @@ nav.primary {
   font-size: 0.875rem;
   color: var(--ink);
   margin-top: 0.6rem;
+  line-height: 1.5;
 }
 
 /* Resource links */
@@ -910,12 +928,14 @@ nav.primary {
 }
 .resource-link span:first-child {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 500;
+  line-height: 1.3;
 }
 .resource-link span:last-child {
   color: var(--ink);
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 /* Indication tiles (cross-link) */
@@ -970,10 +990,11 @@ footer.site-footer {
 }
 .footer-brand {
   font-family: var(--font-display);
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   color: var(--surface);
   margin-bottom: 1rem;
   font-weight: 500;
+  line-height: 1.2;
 }
 .footer-brand .amp {
   color: var(--accent);
@@ -983,14 +1004,16 @@ footer.site-footer {
   color: var(--surface);
   margin-bottom: 1rem;
   font-size: 0.875rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   font-weight: 600;
   opacity: 0.7;
+  line-height: 1.4;
 }
 .footer-grid p,
 .footer-grid a {
   color: var(--bg);
   font-size: 1rem;
+  line-height: 1.5;
 }
 .footer-grid a:hover {
   color: var(--surface);
@@ -1016,6 +1039,7 @@ footer.site-footer {
   gap: 1rem;
   font-size: 0.875rem;
   color: var(--bg);
+  line-height: 1.5;
 }
 
 /* Responsive Mobile Navigation */
@@ -1098,7 +1122,7 @@ footer.site-footer {
   text-align: left;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   color: var(--primary);
   font-weight: 500;
   display: flex;
@@ -1106,6 +1130,7 @@ footer.site-footer {
   align-items: center;
   gap: 1rem;
   transition: color 150ms ease;
+  line-height: 1.3;
 }
 .faq-question:hover {
   color: var(--accent-deep);
@@ -1154,7 +1179,7 @@ footer.site-footer {
 .faq-answer p {
   color: var(--ink);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.5;
   margin-bottom: 0.75rem;
 }
 .faq-answer p:last-child {
@@ -1187,11 +1212,12 @@ footer.site-footer {
 .impact-card h4 {
   color: var(--primary);
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.25rem;
   text-transform: none;
   letter-spacing: 0;
   margin-bottom: 0.75rem;
   font-weight: 500;
+  line-height: 1.3;
 }
 .impact-card ul {
   margin-bottom: 0;
@@ -1199,6 +1225,7 @@ footer.site-footer {
 .impact-card ul li {
   font-size: 1rem;
   color: var(--ink);
+  line-height: 1.5;
 }
 
 /* Zuweiser-Hero & Steckbrief Card */
@@ -1224,13 +1251,14 @@ footer.site-footer {
   color: var(--ink);
   margin-bottom: 0.35rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 .zh-stat dd {
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   color: var(--primary);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 
 .steckbrief-card {
@@ -1268,16 +1296,18 @@ footer.site-footer {
   margin: 0 0 0.25rem;
   color: var(--primary);
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.25rem;
   text-transform: none;
   letter-spacing: 0;
   font-weight: 500;
+  line-height: 1.3;
 }
 .steckbrief-card p {
   margin: 0;
   font-size: 1rem;
   color: var(--ink);
   max-width: none;
+  line-height: 1.5;
 }
 
 /* Sticky mobile bottom CTA bar */
@@ -1336,10 +1366,11 @@ footer.site-footer {
   margin: 0 0 0.5rem;
   color: var(--primary);
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.25rem;
   text-transform: none;
   letter-spacing: 0;
   font-weight: 500;
+  line-height: 1.3;
 }
 .wiz-cost-preview .preview-row {
   display: flex;
@@ -1348,6 +1379,7 @@ footer.site-footer {
   padding: 0.4rem 0;
   border-bottom: 1px dashed var(--line-strong);
   font-size: 1rem;
+  line-height: 1.5;
 }
 .wiz-cost-preview .preview-row:last-child {
   border-bottom: none;
@@ -1359,6 +1391,8 @@ footer.site-footer {
   font-family: var(--font-display);
   color: var(--primary);
   font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.4;
 }
 
 /* Wizard step hint (Mikro-Erklärung Schritt 2) */
@@ -1434,9 +1468,10 @@ footer.site-footer {
 }
 .wizard-title {
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   color: var(--primary);
   font-weight: 500;
+  line-height: 1.3;
 }
 .wizard-close {
   background: none;
@@ -1494,6 +1529,7 @@ footer.site-footer {
   color: var(--label);
   font-weight: 600;
   margin-bottom: 0.75rem;
+  line-height: 1.4;
 }
 .wizard-step h2 {
   font-family: var(--font-display);
@@ -1501,13 +1537,14 @@ footer.site-footer {
   color: var(--primary);
   margin: 0 0 0.5rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .wizard-step .step-intro {
   color: var(--ink);
   font-size: 1rem;
   margin-bottom: 1.75rem;
   max-width: 100%;
+  line-height: 1.5;
 }
 
 /* Options */
@@ -1583,14 +1620,15 @@ footer.site-footer {
 }
 .wiz-result h3 {
   margin: 0 0 0.5rem;
-  font-size: 1rem;
+  font-size: 1.25rem;
   color: var(--primary);
+  line-height: 1.3;
 }
 .wiz-result p {
   margin-bottom: 0.5rem;
   font-size: 1rem;
   color: var(--ink);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .wiz-result.is-stop {
   background: var(--surface-accent);
@@ -1603,7 +1641,8 @@ footer.site-footer {
   font-weight: 500;
   color: var(--primary);
   margin: 0.5rem 0 0.25rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 .wiz-result .price-large small {
   font-family: var(--font-body);
@@ -1619,6 +1658,7 @@ footer.site-footer {
   padding-top: 1rem;
   border-top: 1px solid var(--line);
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 .wiz-result-meta dt {
   color: var(--ink);
@@ -1626,11 +1666,13 @@ footer.site-footer {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.15rem;
+  line-height: 1.4;
 }
 .wiz-result-meta dd {
   font-family: var(--font-display);
   color: var(--primary);
-  font-size: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
 }
 
 /* Form */
@@ -1655,6 +1697,7 @@ footer.site-footer {
   color: var(--ink);
   margin-bottom: 0.4rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 .wiz-field label .req {
   color: var(--label);
@@ -1745,7 +1788,7 @@ footer.site-footer {
   padding: 1rem 1.25rem;
   font-size: 0.875rem;
   color: var(--ink);
-  line-height: 1.55;
+  line-height: 1.5;
   border-radius: 2px;
 }
 .wiz-agb-box strong {
@@ -1767,7 +1810,7 @@ footer.site-footer {
   font-family: var(--font-body);
   font-size: 0.875rem;
   color: var(--ink);
-  letter-spacing: 0.05em;
+  line-height: 1.5;
 }
 .wiz-nav {
   display: flex;
@@ -1879,7 +1922,7 @@ footer.site-footer {
   font-size: 1rem;
   color: var(--ink);
   margin-bottom: 0.5rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .agb-modal .close {
   position: absolute;
@@ -1975,6 +2018,7 @@ main :is(p, li, dd, figcaption, blockquote) a:not(.btn):not(.as-btn),
   padding: 0.9rem 1.1rem;
   margin-bottom: 1.25rem;
   font-size: 1rem;
+  line-height: 1.5;
 }
 .wiz-errors ul {
   margin: 0.4rem 0 0 1.1rem;
@@ -2192,7 +2236,7 @@ h3 {
   margin: 0;
 }
 .hero-note {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--ink);
   margin-top: 1.25rem;
@@ -2230,21 +2274,21 @@ a.person:hover {
 .person-name {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.375rem;
-  line-height: 1.2;
+  font-size: 1.5rem;
+  line-height: 1.25;
   color: var(--primary);
 }
 .person-title {
   display: block;
-  font-size: 0.9375rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--ink);
   margin-top: 0.25rem;
 }
 .person-bio {
   display: block;
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink);
   margin-top: 0.75rem;
 }
@@ -2254,6 +2298,7 @@ a.person:hover {
   color: var(--primary);
   margin-top: 0.75rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 .schwerpunkt,
 .facts {
@@ -2333,7 +2378,6 @@ a.person:hover {
     gap: 2rem;
   }
   .team-intro .person-name {
-    font-size: 1.625rem;
   }
 }
 @media (min-width: 1100px) {
