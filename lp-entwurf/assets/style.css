@@ -2394,6 +2394,7 @@ a.vh-person:hover{text-decoration:none}
 .arbeitshaltung p{color:var(--ink)}
 .arbeitshaltung .attribution{color:var(--ink-muted)}
 .arbeitshaltung :focus-visible{outline-color:var(--primary)}
+h1{letter-spacing:-.01em;font-variation-settings:'opsz' 72}
 @media(min-width:1000px){.facts dl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 
   /* ---- Einzelseiten: frühere Knöpfe sind jetzt echte Links ---- */
