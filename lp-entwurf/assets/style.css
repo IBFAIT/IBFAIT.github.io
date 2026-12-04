@@ -31,6 +31,14 @@
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --accent-on-dark: #d9be9a;
   --error: #b42318;
+  --card-pad: 1.5rem;
+  --box-pad: 2rem;
+}
+@media (min-width: 700px) {
+  :root {
+    --card-pad: 2rem;
+    --box-pad: 3rem;
+  }
 }
 
 /* Reset & Base */
@@ -436,8 +444,8 @@ nav.primary {
 }
 
 .schwerpunkt {
-  background: var(--surface);
-  padding: 1.75rem 1.5rem;
+  background: var(--surface-card);
+  padding: var(--card-pad);
   display: flex;
   flex-direction: column;
   cursor: pointer;
@@ -448,7 +456,7 @@ nav.primary {
   color: inherit;
 }
 .schwerpunkt:hover {
-  background: var(--surface-card);
+  background: var(--surface);
 }
 .schwerpunkt .num {
   font-family: var(--font-display);
@@ -563,9 +571,9 @@ nav.primary {
 }
 
 .price-card {
-  background: var(--surface);
+  background: var(--surface-card);
   border: 1px solid var(--line);
-  padding: 1.75rem;
+  padding: var(--card-pad);
 }
 .price-card.featured {
   background: var(--primary);
@@ -618,7 +626,7 @@ nav.primary {
 }
 
 .team-card {
-  background: var(--surface);
+  background: var(--surface-card);
   border: 1px solid var(--line);
   overflow-wrap: break-word;
 }
@@ -683,9 +691,9 @@ nav.primary {
 
 /* Memberships block */
 .memberships {
-  background: var(--surface);
+  background: var(--surface-card);
   border: 1px solid var(--line);
-  padding: clamp(2rem, 4vw, 3rem);
+  padding: var(--card-pad);
   margin-block: 3rem;
 }
 .memberships h4 {
@@ -710,7 +718,7 @@ nav.primary {
   }
 }
 .membership-item {
-  background: var(--surface-card);
+  background: var(--surface);
   padding: 1.5rem 1.25rem;
   text-decoration: none;
   color: var(--primary);
@@ -739,7 +747,7 @@ nav.primary {
 .value-statement {
   background: var(--primary);
   color: var(--surface);
-  padding: clamp(2rem, 5vw, 4rem);
+  padding: var(--box-pad);
   margin-block: 3rem;
   position: relative;
   overflow: hidden;
@@ -783,7 +791,7 @@ nav.primary {
 
 /* Arbeitshaltung — softer für Team-Seite */
 .arbeitshaltung {
-  padding: clamp(1.75rem, 4vw, 2.5rem);
+  padding: var(--box-pad);
   margin-block: 2.5rem;
   max-width: 70ch;
   border-left: none;
@@ -812,7 +820,7 @@ nav.primary {
 
 /* Info box / Hinweis */
 .notice {
-  background: var(--surface);
+  background: var(--surface-card);
   border-left: 3px solid var(--accent);
   padding: 1.25rem 1.5rem;
   font-size: 1rem;
@@ -1199,9 +1207,9 @@ footer.site-footer {
   }
 }
 .impact-card {
-  background: var(--surface);
+  background: var(--surface-card);
   border: 1px solid var(--line);
-  padding: 1.5rem 1.75rem;
+  padding: var(--card-pad);
 }
 .impact-card.positive {
   border-left: 3px solid var(--accent);
@@ -1263,8 +1271,8 @@ footer.site-footer {
 
 .steckbrief-card {
   background: var(--surface-accent);
-  border: 1px solid var(--accent-on-dark);
-  padding: 1.75rem;
+  border: 0;
+  padding: var(--card-pad);
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 1rem;
@@ -2194,17 +2202,13 @@ h3 {
   object-fit: cover;
   border: 1px solid var(--line);
   margin-bottom: 1.5rem;
+  height: auto;
 }
 .arbeitshaltung :focus-visible {
   outline-color: var(--primary);
 }
 .team-card {
-  padding: 1.5rem;
-}
-@media (min-width: 1000px) {
-  .team-card {
-    padding: 2rem;
-  }
+  padding: var(--card-pad);
 }
 
 /* Startseite: Kopf und Personen */
@@ -2302,7 +2306,7 @@ a.person:hover {
 }
 .schwerpunkt,
 .facts {
-  background: #fff;
+  background: var(--surface-card);
 }
 
 /* Seitenkopf in Bordeaux: Startseite und Abklärungsseiten */
