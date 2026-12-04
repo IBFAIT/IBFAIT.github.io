@@ -743,51 +743,7 @@ nav.primary {
   line-height: 1.5;
 }
 
-/* Werte-Statement / Quote Block */
-.value-statement {
-  background: var(--primary);
-  color: var(--surface);
-  padding: var(--box-pad);
-  margin-block: 3rem;
-  position: relative;
-  overflow: hidden;
-}
-.value-statement-content {
-  position: relative;
-  max-width: 60ch;
-  margin-inline: auto;
-}
-.value-statement-kicker {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent-on-dark);
-  margin-bottom: 1.5rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.value-statement p {
-  font-family: var(--font-display);
-  color: var(--surface);
-  font-weight: 500;
-  margin-bottom: 1.25rem;
-  max-width: none;
-  font-size: 1.375rem;
-  line-height: 1.45;
-}
-.value-statement em {
-  color: var(--accent-on-dark);
-}
-.value-statement .attribution {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  color: var(--bg);
-  margin-top: 1.5rem;
-  border-top: 1px solid rgba(245, 241, 235, 0.15);
-  padding-top: 1rem;
-  line-height: 1.5;
-}
+/* Haltungs-Kasten */
 
 /* Arbeitshaltung — softer für Team-Seite */
 .arbeitshaltung {
@@ -904,10 +860,12 @@ nav.primary {
   border-bottom: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   text-decoration: none;
   color: var(--primary);
   transition: padding-left 150ms ease;
+  gap: 0.25rem 1.5rem;
+  flex-direction: column;
 }
 @media (min-width: 700px) {
   .resource-link {
@@ -944,6 +902,7 @@ nav.primary {
   color: var(--ink);
   font-size: 0.875rem;
   line-height: 1.5;
+  min-width: 0;
 }
 
 /* Indication tiles (cross-link) */
@@ -1960,7 +1919,6 @@ footer.site-footer {
 /* Barrierefreiheit und Feinschliff */
 .site-footer,
 .price-card.featured,
-.value-statement,
 .proto-banner {
   --label: var(--accent-on-dark);
 }
@@ -1992,7 +1950,6 @@ main:focus {
 }
 .site-footer :focus-visible,
 .price-card.featured :focus-visible,
-.value-statement :focus-visible,
 .proto-banner :focus-visible {
   outline-color: var(--surface);
 }
@@ -2520,4 +2477,16 @@ input:not([type="checkbox"]):not([type="radio"]),
 textarea,
 select {
   font-weight: 500;
+}
+@media (min-width: 600px) {
+  .resource-link {
+    flex-direction: row;
+    align-items: baseline;
+  }
+  .resource-link span:first-child {
+    flex: none;
+  }
+  .resource-link span:last-child {
+    text-align: right;
+  }
 }
