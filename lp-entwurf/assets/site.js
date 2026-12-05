@@ -9,11 +9,13 @@
       mobileToggle.addEventListener('click', function() {
         const open = primaryNav.classList.toggle('is-open');
         mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileToggle.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
       });
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) {
           primaryNav.classList.remove('is-open');
           mobileToggle.setAttribute('aria-expanded', 'false');
+          mobileToggle.setAttribute('aria-label', 'Menü öffnen');
           mobileToggle.focus();
         }
       });
@@ -355,3 +357,18 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
+
+  // Kopfzeile: nach den ersten Pixeln etwas niedriger (eine Schwelle mit Hysterese)
+  (function() {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    var condensed = false, ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY;
+      if (!condensed && y > 24) { condensed = true; header.classList.add('is-condensed'); }
+      else if (condensed && y < 8) { condensed = false; header.classList.remove('is-condensed'); }
+    }
+    window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();

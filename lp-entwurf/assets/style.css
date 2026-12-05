@@ -31,6 +31,11 @@
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --accent-on-dark: #d9be9a;
   --error: #b42318;
+  --motion-micro: 140ms;
+  --motion-fast: 220ms;
+  --motion-base: 340ms;
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-standard: cubic-bezier(0.65, 0, 0.35, 1);
   --card-pad: 1.5rem;
   --box-pad: 2rem;
 }
@@ -53,7 +58,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5.5rem;
   scroll-padding-bottom: 6rem;
 }
 
@@ -191,7 +196,7 @@ em {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 1.25rem;
+  padding-block: 0.75rem;
   gap: 2rem;
 }
 
@@ -951,7 +956,7 @@ footer.site-footer {
 }
 @media (min-width: 700px) {
   .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: 1.6fr 1.2fr 1fr 1fr;
     gap: 3rem;
   }
 }
@@ -1126,22 +1131,28 @@ footer.site-footer {
   transform: translateY(-50%) rotate(0deg);
 }
 .faq-answer {
-  max-height: 0;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
   visibility: hidden;
   transition:
-    max-height 300ms ease,
-    padding 300ms ease,
-    visibility 0s linear 300ms;
+    grid-template-rows var(--motion-base) var(--ease-standard),
+    visibility 0s linear var(--motion-base);
+}
+.faq-answer-inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity var(--motion-base) var(--ease-standard);
 }
 .faq-item.is-open .faq-answer {
-  max-height: 800px;
-  padding: 0 0 1.25rem;
+  grid-template-rows: 1fr;
   visibility: visible;
   transition:
-    max-height 300ms ease,
-    padding 300ms ease,
+    grid-template-rows var(--motion-base) var(--ease-standard),
     visibility 0s;
+}
+.faq-item.is-open .faq-answer-inner {
+  opacity: 1;
 }
 .faq-answer p {
   color: var(--ink);
@@ -1149,8 +1160,8 @@ footer.site-footer {
   line-height: 1.5;
   margin-bottom: 0.75rem;
 }
-.faq-answer p:last-child {
-  margin-bottom: 0;
+.faq-answer-inner > :last-child {
+  margin-bottom: 1.25rem;
 }
 
 /* Diagnosis-impact block ("Was eine Diagnose verändert") */
@@ -2002,9 +2013,8 @@ main :is(p, li, dd, figcaption, blockquote) a:not(.btn):not(.as-btn),
 }
 @media (max-width: 380px) {
   h1 {
-    font-size: 1.625rem;
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
   }
   h2,
   h3 {
@@ -2315,38 +2325,6 @@ a.person:hover {
 .page-head :focus-visible {
   outline-color: #fff;
 }
-.team-intro {
-  padding: clamp(2.5rem, 6vw, 5rem) 0;
-}
-.team-intro h2 {
-  margin-bottom: 2rem;
-}
-.team-intro .people {
-  display: grid;
-  gap: 2.5rem;
-}
-.team-intro .person {
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-.team-intro .person-photo img {
-  filter: saturate(0.8);
-}
-@media (min-width: 700px) {
-  .team-intro .person {
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 2rem;
-  }
-  .team-intro .person-name {
-  }
-}
-@media (min-width: 1100px) {
-  .team-intro .people {
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-  }
-}
 .page-intro.has-facts {
   padding-top: 0;
   gap: 0;
@@ -2489,4 +2467,215 @@ select {
   .resource-link span:last-child {
     text-align: right;
   }
+}
+
+/* Schmale Handys: kürzerer Knopftext, kleinerer Titel */
+@media (max-width: 400px) {
+  .wide-only {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  h1,
+  .hero-band h1,
+  .page-intro h1 {
+    font-size: 1.875rem;
+  }
+}
+@media (max-width: 340px) {
+  h1,
+  .hero-band h1,
+  .page-intro h1 {
+    font-size: 1.625rem;
+  }
+}
+
+/* Startseite: Portraits im Kopf */
+.hero-people {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  max-width: 30rem;
+}
+.hero-people .person {
+  display: block;
+  grid-template-columns: none;
+}
+.hero-people .person-photo {
+  margin-bottom: 0.875rem;
+}
+.hero-people .person-photo img {
+  filter: saturate(0.85);
+}
+.hero-people .person-name {
+  color: #fff;
+  font-size: 1.25rem;
+}
+.hero-people .person-title {
+  color: var(--bg);
+}
+@media (min-width: 1000px) {
+  .hero-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+    padding: 5rem 0;
+  }
+  .hero-band h1 {
+    font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+    max-width: none;
+  }
+  .hero-people {
+    margin-top: 0;
+    gap: 1.5rem;
+    max-width: 30rem;
+    justify-self: end;
+  }
+  .hero-people .person:nth-child(2) {
+    margin-top: 3rem;
+  }
+}
+
+/* Menüknopf: drei Striche werden beim Öffnen zum Kreuz */
+.mobile-toggle .bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+.mobile-toggle[aria-expanded="true"] .bar-1 {
+  transform: translateY(6px) rotate(45deg);
+}
+.mobile-toggle[aria-expanded="true"] .bar-2 {
+  opacity: 0;
+}
+.mobile-toggle[aria-expanded="true"] .bar-3 {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Bewegung: vier zurückhaltende Effekte, alle als Antwort auf eine Handlung.
+   Zeiten und Kurven nach den DesignMD-Rezepten (Stimmung «ruhig»). */
+
+/* 1 Kopfzeile wird nach den ersten Pixeln niedriger, ohne die Seite zu verschieben */
+.site-header {
+  top: -12px;
+  transition: border-color var(--motion-fast) var(--ease-standard);
+}
+.header-inner {
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+.site-header.is-condensed {
+  border-bottom-color: var(--line-strong);
+}
+.site-header.is-condensed .header-inner {
+  transform: translateY(6px);
+}
+
+/* 2 Unterstreichung läuft von links ein: Menü, Footer-Navigation, «Mehr erfahren» */
+.nav-link,
+.footer-grid ul a,
+.schwerpunkt .link {
+  position: relative;
+}
+.nav-link::after,
+.footer-grid ul a::after,
+.schwerpunkt .link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+.nav-link::after {
+  left: 0.6rem;
+  right: 0.6rem;
+  height: 2px;
+  background: var(--accent);
+}
+.schwerpunkt .link {
+  align-self: flex-start;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.is-active::after,
+.footer-grid ul a:hover::after,
+.footer-grid ul a:focus-visible::after,
+.schwerpunkt:hover .link::after,
+.schwerpunkt:focus-visible .link::after,
+.schwerpunkt a.link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav-link:hover {
+  background: none;
+}
+.footer-grid ul a:hover,
+.schwerpunkt a.link:hover {
+  text-decoration: none;
+}
+@media (max-width: 1239px) {
+  .nav-link::after {
+    display: none;
+  }
+}
+
+/* 3 Knöpfe geben beim Drücken leicht nach */
+.btn,
+.wiz-btn {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform var(--motion-micro) var(--ease-out);
+}
+.btn:active,
+.wiz-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .wiz-btn:active:not(:disabled) {
+    transform: none;
+    opacity: 0.85;
+  }
+}
+
+/* Kontakt: Knopf zur Anfrage unter den Kontaktangaben */
+.contact-block .contact-cta {
+  margin-top: 2rem;
+  font-family: var(--font-body);
+}
+
+/* Über uns: grösseres Portrait und Kurzbiografie vor dem Lebenslauf */
+.portrait-photo {
+  width: 240px;
+  max-width: 100%;
+}
+.team-bio {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin: 0 0 1.5rem;
+  max-width: 34ch;
+}
+.team-card .role {
+  margin-bottom: 1rem;
+}
+
+/* FAQ: Lesebreite */
+.faq {
+  max-width: 47.5rem;
+}
+
+/* Footer-Listen */
+.footer-grid ul {
+  font-size: 1rem;
 }

@@ -10,7 +10,7 @@
 <link rel="preload" href="../assets/fonts/geist-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/crimson-pro-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=62fd4aaf">
+<link rel="stylesheet" href="../assets/style.css?v=e6613fa2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -126,7 +126,7 @@
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <div class="proto-banner">
-  <strong>PROTOTYP</strong> · Klickbarer Entwurf v18 zur Diskussion · Stand 04.12.2026
+  <strong>PROTOTYP</strong> · Klickbarer Entwurf v23 zur Diskussion · Stand 04.12.2026
 </div>
 
 <!-- ================================================================
@@ -139,8 +139,8 @@
       Long <span class="amp">&amp;</span> Partners
     </a>
 
-    <button class="mobile-toggle" id="mobileToggle" aria-label="Menü" aria-expanded="false" aria-controls="primaryNav">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="primaryNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="bar bar-1" d="M3 6h18"/><path class="bar bar-2" d="M3 12h18"/><path class="bar bar-3" d="M3 18h18"/></svg>
     </button>
 
     <nav class="primary" id="primaryNav" aria-label="Hauptnavigation">
@@ -304,46 +304,46 @@
                 <span>Wie unterscheidet sich eine ASS-Abklärung von einer ADHS-Abklärung?</span>
                 <span class="faq-icon"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer"><div class="faq-answer-inner">
                 <p>Eine ASS-Abklärung ist umfangreicher und umfasst zusätzlich eine Verhaltensbeobachtung mit standardisierten Interaktionsaufgaben sowie idealerweise ein Interview mit einer Bezugsperson aus Ihrer Kindheit. Die Differential­diagnostik zu ADHS, sozialer Angststörung und früher Bindungserfahrungen ist anspruchsvoll und braucht entsprechend Zeit.</p>
-              </div>
+              </div></div>
             </div>
             <div class="faq-item">
               <button class="faq-question" aria-expanded="false">
                 <span>Ich habe niemanden, der mich aus der Kindheit kennt — geht eine Abklärung trotzdem?</span>
                 <span class="faq-icon"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer"><div class="faq-answer-inner">
                 <p>Ja, eine Abklärung ist auch ohne Fremdanamnese möglich. Wir arbeiten dann verstärkt mit Ihrer eigenen biografischen Rekonstruktion, mit Schulberichten und mit ergänzenden Fragebögen. Die diagnostische Sicherheit ist etwas geringer, eine fundierte Aussage bleibt aber möglich.</p>
-              </div>
+              </div></div>
             </div>
             <div class="faq-item">
               <button class="faq-question" aria-expanded="false">
                 <span>Was kostet eine ASS-Abklärung?</span>
                 <span class="faq-icon"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer"><div class="faq-answer-inner">
                 <p>Mit ärztlicher Zuweisung zum TARPSY-Tarif CHF 154.80/h über die Grundversicherung (Sie tragen Franchise und Selbstbehalt). In der Regel sind zwei Anordnungen erforderlich.</p>
                 <p>Als Selbstzahler:in CHF 180/h, Gesamtpauschale rund CHF 1'200–1'800 inklusive Bericht.</p>
-              </div>
+              </div></div>
             </div>
             <div class="faq-item">
               <button class="faq-question" aria-expanded="false">
                 <span>Verwenden Sie noch den Begriff «Asperger»?</span>
                 <span class="faq-icon"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer"><div class="faq-answer-inner">
                 <p>Diagnostisch arbeiten wir mit ICD-11/DSM-5, die alle Subtypen unter «Autismus-Spektrum-Störung» zusammenfassen. Im Gespräch verwenden viele Klient:innen weiterhin «Asperger» oder «hochfunktionaler Autismus» als Selbstbeschreibung — wir respektieren diese Sprachwahl.</p>
-              </div>
+              </div></div>
             </div>
             <div class="faq-item">
               <button class="faq-question" aria-expanded="false">
                 <span>Bieten Sie auch ASS-Therapie an?</span>
                 <span class="faq-icon"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer"><div class="faq-answer-inner">
                 <p>Schwerpunktmässig bieten wir Diagnostik an. Für die anschliessende Begleitung empfehlen wir Ihnen gerne spezialisierte Therapeut:innen aus unserem Netzwerk im Grossraum Zürich — neuropsychologische Therapie, ASS-spezifische Psychotherapie, Coaching, Selbsthilfegruppen.</p>
-              </div>
+              </div></div>
             </div>
           </div>
         </div>
@@ -400,13 +400,18 @@
         <p><a href="mailto:denise.long@hin.ch">denise.long@hin.ch</a></p>
       </div>
       <div>
-        <h4 role="heading" aria-level="2">Navigation</h4>
-        <ul style="font-size: 1rem; columns: 2; column-gap: 2rem;">
+        <h4 role="heading" aria-level="2">Angebot</h4>
+        <ul>
           <li><a href="../adhs-abklaerung-erwachsene/">ADHS</a></li>
           <li><a href="../autismus-abklaerung-erwachsene/">ASS</a></li>
           <li><a href="../neuropsychologische-abklaerung-hirnschaedigung/">Hirnschädigung</a></li>
           <li><a href="../neuropsychologische-abklaerung-demenz/">Demenz</a></li>
           <li><a href="../neuropsychologische-therapie/">Therapie</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 role="heading" aria-level="2">Praxis</h4>
+        <ul>
           <li><a href="../tarife/">Tarife</a></li>
           <li><a href="../ueber-uns/">Über uns</a></li>
           <li><a href="../zuweisende/">Zuweisende</a></li>
@@ -715,6 +720,6 @@
   </div>
 </div>
 
-<script src="../assets/site.js?v=62fd4aaf"></script>
+<script src="../assets/site.js?v=e6613fa2"></script>
 </body>
 </html>
