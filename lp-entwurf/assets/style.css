@@ -2817,3 +2817,64 @@ a.nav-sublink {
     min-width: 11rem;
   }
 }
+
+/* ---------- v25: Schwerpunkte-Kopf gestapelt, Therapie als abgesetzte Karte ---------- */
+.spec-header.is-stacked {
+  display: block;
+  margin-bottom: 2rem;
+}
+.spec-header.is-stacked p {
+  margin: 0.75rem 0 0;
+  max-width: 65ch;
+}
+.schwerpunkte.is-single {
+  grid-template-columns: 1fr;
+  margin-top: 1.5rem;
+}
+@media (min-width: 600px) {
+  .schwerpunkte.is-single {
+    width: 50%;
+  }
+}
+@media (min-width: 1000px) {
+  .schwerpunkte.is-single {
+    width: 25%;
+  }
+}
+
+/* ---------- v27: Seite «Anmeldung» verzweigt mit zwei Karten ---------- */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 800px) {
+  .choice-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--box-pad);
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+}
+.choice-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.choice-card p {
+  margin: 0 0 1.5rem;
+}
+.choice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: auto;
+}
+body:has(#anmeldung) .mobile-cta-bar {
+  display: none;
+}
