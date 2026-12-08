@@ -2910,3 +2910,92 @@ mark.check::after {
   margin: 1rem 0 0;
   color: var(--accent-on-dark);
 }
+
+/* ---------- v36: schlichter Schriftzug, Foto-Platzhalter ---------- */
+.site-header .brand,
+.site-header .brand small {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--primary);
+}
+.brand .amp,
+.footer-brand .amp {
+  color: inherit;
+  font-style: normal;
+}
+@media (max-width: 400px) {
+  .site-header .brand,
+  .site-header .brand small {
+    font-size: 1.0625rem;
+  }
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 700px) {
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-accent);
+  border: 1px dashed var(--line-strong);
+  text-align: center;
+  font-weight: 500;
+}
+.photo-placeholder small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+
+/* ===== v39: Druckansicht (PDF für Rückmeldungen) ===== */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    animation: none !important;
+    transition: none !important;
+  }
+  .proto-banner,
+  .skip-link,
+  .mobile-cta-bar,
+  .mobile-toggle,
+  .wizard-overlay,
+  .agb-modal {
+    display: none !important;
+  }
+  .site-header {
+    position: static !important;
+  }
+  .faq-answer {
+    grid-template-rows: 1fr !important;
+    visibility: visible !important;
+  }
+  .faq-answer-inner {
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+  .faq-item,
+  .spec-card,
+  .choice-card,
+  figure,
+  img {
+    break-inside: avoid;
+  }
+  h1, h2, h3 {
+    break-after: avoid;
+  }
+}

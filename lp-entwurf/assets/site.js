@@ -66,15 +66,6 @@
       history: [1]         // for back navigation
     };
 
-    // Cost mapping for self-payers (v3: updated Pauschalpreise)
-    const costRanges = {
-      adhs: { label: 'ADHS-Abklärung Erwachsene', duration: '4–5 Stunden', amount: 'CHF 1\'200–1\'500', note: 'Ein Untersuchungstermin und eine Befundbesprechung, inklusive schriftlichem Bericht.' },
-      ass: { label: 'ASS-Abklärung Erwachsene', duration: '5–8 Stunden', amount: 'CHF 1\'200–1\'800', note: 'Ein Untersuchungstermin und eine Befundbesprechung, inklusive schriftlichem Bericht.' },
-      hirnschaedigung: { label: 'Abklärung nach Hirnschädigung', duration: '4–6 Stunden', amount: 'CHF 720–1\'080', note: 'Der Umfang hängt von der Fragestellung ab — bei Unfallfolgen übernimmt die Unfallversicherung.' },
-      demenz: { label: 'Demenz-Abklärung', duration: '3–5 Stunden', amount: 'CHF 540–900', note: 'Inklusive ausführlichem Befundgespräch, auch mit Angehörigen.' },
-      unklar: { label: 'Neuropsychologische Abklärung', duration: 'nach Aufwand', amount: 'CHF 180 / Stunde', note: 'Wir besprechen den voraussichtlichen Umfang im Erstgespräch.' }
-    };
-
     let wizOpener = null;
     function syncOptions() {
       overlay.querySelectorAll('.wiz-option').forEach(o => o.setAttribute('aria-checked', o.classList.contains('is-selected') ? 'true' : 'false'));
@@ -104,7 +95,7 @@
       const form = document.getElementById('wizForm');
       if (form) form.reset();
       const uploadLabel = document.getElementById('fileUploadLabel');
-      if (uploadLabel) uploadLabel.textContent = 'PDF, JPG oder PNG hier ablegen — oder klicken zum Auswählen';
+      if (uploadLabel) uploadLabel.textContent = 'PDF, JPG oder PNG hier ablegen oder klicken zum Auswählen';
       document.getElementById('fileUploadBox').classList.remove('has-file');
 
       // Optional prefill from CTA button
@@ -138,18 +129,11 @@
       state.step = stepId;
 
       // Update progress
-      const stepMap = { 1: 25, 2: 50, 3: 75, '3b': 100, 4: 100, 5: 100 };
+      const stepMap = { 1: 33, 2: 66, 4: 100, 5: 100 };
       progressBar.style.width = (stepMap[stepId] || 0) + '%';
 
       // Update step count text
-      const labels = {
-        1: 'Schritt 1 von 4',
-        2: 'Schritt 2 von 4',
-        3: 'Schritt 3 von 4',
-        '3b': 'Empfehlung',
-        4: 'Schritt 4 von 4',
-        5: 'Anfrage gesendet'
-      };
+      const labels = { 1: 'Schritt 1 von 3', 2: 'Schritt 2 von 3', 4: 'Schritt 3 von 3', 5: 'Anfrage gesendet' };
       stepCount.textContent = labels[stepId] || '';
 
       // Back button visibility
@@ -179,32 +163,9 @@
         nextBtn.disabled = !required;
       }
 
-      // Special: prepare step 3 cost preview based on indication (v3)
-      if (stepId === 3) {
-        const r = costRanges[state.indication] || costRanges.unklar;
-        const labelEl = document.getElementById('step3IndicationLabel');
-        const valueEl = document.getElementById('step3SelfPayValue');
-        if (labelEl) labelEl.textContent = r.label;
-        if (valueEl) valueEl.textContent = r.amount;
-      }
-
-      // Special: prepare step 4 content based on path
+      // Schritt 3: Hochladen nur, wenn eine Zuweisung vorliegt
       if (stepId === 4) {
-        const uploadField = document.getElementById('uploadField');
-        const costsBlock = document.getElementById('costsBlock');
-
-        if (state.hasReferral === 'ja') {
-          uploadField.style.display = 'block';
-          costsBlock.style.display = 'none';
-        } else if (state.payment === 'selbstzahler') {
-          uploadField.style.display = 'none';
-          costsBlock.style.display = 'block';
-          // Fill cost details
-          const r = costRanges[state.indication] || costRanges.unklar;
-          document.getElementById('costsTitle').textContent = 'Geschätzte Kosten: ' + r.label;
-          document.getElementById('costsDescription').textContent = r.note + ' Geplante Untersuchungsdauer: ' + r.duration + '.';
-          document.getElementById('costsAmount').innerHTML = r.amount + ' <small>als Selbstzahler:in</small>';
-        }
+        document.getElementById('uploadField').style.display = state.hasReferral === 'ja' ? 'block' : 'none';
       }
     }
 
@@ -309,11 +270,7 @@
           pushStep(2);
         }
       } else if (state.step === 2) {
-        if (state.hasReferral === 'ja') {
-          pushStep(4);
-        } else {
-          pushStep(3);
-        }
+        pushStep(4);
       } else if (state.step === 3) {
         if (state.payment === 'selbstzahler') {
           pushStep(4);
@@ -342,6 +299,9 @@
         closeWizard();
       }
     });
+
+    // Links im Formular, die auf die Seite führen, schliessen das Formular
+    overlay.querySelectorAll('[data-wiz-close]').forEach(function(a) { a.addEventListener('click', closeWizard); });
 
     // --- Open wizard buttons
     document.querySelectorAll('[data-wizard-open]').forEach(btn => {
