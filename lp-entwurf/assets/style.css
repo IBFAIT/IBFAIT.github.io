@@ -3054,3 +3054,9 @@ mark.check::after {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* ===== v41: Knopf «Zur Anmeldung» auf der Kontaktseite war unbeschriftet (Text in der Farbe des Hintergrunds) ===== */
+.contact-block dd a.btn-primary,
+.contact-block dd a.btn-primary:hover {
+  color: var(--surface);
+}
