@@ -60,8 +60,8 @@
 
     let state = {
       step: 1,
-      indication: null,    // adhs, ass, hirnschaedigung, demenz, unklar
-      hasReferral: null,   // ja, nein
+      indication: null,    // adhs, ass, hirnschaedigung, demenz, therapie, unklar
+      hasReferral: null,   // ja, nein, selbst, uv
       payment: null,       // selbstzahler, ueber-arzt
       history: [1]         // for back navigation
     };
@@ -81,13 +81,10 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
-    function openWizard(prefill) {
-      wizOpener = document.activeElement;
-      overlay.classList.add('is-open');
-      overlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+    const STEP2_INTRO = document.getElementById('step2Intro').textContent;
+    const STEP2_INTRO_THERAPIE = 'Für die Abrechnung über eine Versicherung braucht es eine ärztliche Anordnung. Welche Ärzt:innen eine Therapie anordnen dürfen, steht auf der Seite «Therapie».';
 
-      // Reset state
+    function resetWizard() {
       state = { step: 1, indication: null, hasReferral: null, payment: null, history: [1] };
 
       // Reset visual selection
@@ -97,16 +94,25 @@
       const uploadLabel = document.getElementById('fileUploadLabel');
       if (uploadLabel) uploadLabel.textContent = 'PDF, JPG oder PNG hier ablegen oder klicken zum Auswählen';
       document.getElementById('fileUploadBox').classList.remove('has-file');
+      document.getElementById('forOtherField').hidden = true;
+    }
 
-      // Optional prefill from CTA button
-      if (prefill && ['adhs','ass','hirnschaedigung','demenz','unklar'].includes(prefill)) {
+    // Öffnen: Ein begonnenes Formular wird fortgesetzt. Neu beginnt es erst nach dem Absenden.
+    function openWizard(prefill) {
+      wizOpener = document.activeElement;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (state.step === 5) resetWizard();
+
+      // Vorauswahl, wenn man von einer Angebotsseite kommt und noch nichts gewählt hat
+      if (!state.indication && prefill && ['adhs','ass','hirnschaedigung','demenz','therapie','unklar'].includes(prefill)) {
         state.indication = prefill;
         const optBtn = overlay.querySelector('[data-step1="' + prefill + '"]');
         if (optBtn) optBtn.classList.add('is-selected');
-        nextBtn.disabled = false;
       }
 
-      goToStep(1);
+      goToStep(state.step);
     }
 
     function closeWizard() {
@@ -163,9 +169,36 @@
         nextBtn.disabled = !required;
       }
 
-      // Schritt 3: Hochladen nur, wenn eine Zuweisung vorliegt
+      // Schritt 2: Text und Auswahl hängen vom Angebot ab
+      if (stepId === 2) {
+        const therapie = state.indication === 'therapie';
+        const unfall = therapie || state.indication === 'hirnschaedigung';
+        document.getElementById('step2Intro').textContent = therapie ? STEP2_INTRO_THERAPIE : STEP2_INTRO;
+        const uv = document.getElementById('optUv');
+        uv.hidden = !unfall;
+        if (!unfall && state.hasReferral === 'uv') {
+          state.hasReferral = null; uv.classList.remove('is-selected'); nextBtn.disabled = true;
+        }
+      }
+
+      // Schritt 3: Zuweisung hochladen, wenn sie vorliegt; Vorberichte in jedem Fall
       if (stepId === 4) {
-        document.getElementById('uploadField').style.display = state.hasReferral === 'ja' ? 'block' : 'none';
+        const hat = state.hasReferral === 'ja';
+        document.getElementById('wiz-upload-label').textContent = hat ? 'Zuweisung und Vorberichte hochladen' : 'Vorberichte hochladen (falls vorhanden)';
+        document.getElementById('uploadNote').hidden = !hat;
+      }
+
+      // Bestätigung je nach Angabe in Schritt 2
+      if (stepId === 5) {
+        const texts = {
+          ja: 'Wir haben Ihre Anfrage und Ihre Unterlagen erhalten und melden uns bei Ihnen, um einen Termin zu vereinbaren.',
+          nein: 'Wir haben Ihre Anfrage erhalten und melden uns bei Ihnen, um einen Termin zu vereinbaren. Bitte senden Sie uns die Zuweisung nach, sobald Sie sie haben.',
+          selbst: 'Wir haben Ihre Anfrage erhalten und melden uns bei Ihnen, um einen Termin zu vereinbaren. Sie haben angegeben, dass Sie selbst bezahlen.',
+          uv: 'Wir haben Ihre Anfrage erhalten und melden uns bei Ihnen. Sie haben angegeben, dass die Unfallversicherung zuständig ist.'
+        };
+        let t = texts[state.hasReferral] || 'Wir haben Ihre Anfrage erhalten und melden uns bei Ihnen.';
+        if (state.indication === 'therapie') t = t.replace(', um einen Termin zu vereinbaren', '');
+        document.getElementById('successText').textContent = t;
       }
     }
 
@@ -218,7 +251,7 @@
     if (fileInput) {
       fileInput.addEventListener('change', function() {
         if (this.files && this.files[0]) {
-          document.getElementById('fileUploadLabel').textContent = '✓ ' + this.files[0].name;
+          document.getElementById('fileUploadLabel').textContent = '✓ ' + [...this.files].map(f => f.name).join(', ');
           fileBox.classList.add('has-file');
         }
       });
@@ -293,11 +326,31 @@
       if (e.target === overlay) closeWizard();
     });
 
-    // Escape key to close
+    // Escape schliesst zuerst das AGB-Fenster, erst dann das Formular
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
-        closeWizard();
-      }
+      if (e.key !== 'Escape') return;
+      const agb = document.getElementById('agbModal');
+      if (agb.classList.contains('is-open')) { agb.classList.remove('is-open'); return; }
+      if (overlay.classList.contains('is-open')) closeWizard();
+    });
+
+    // «Ich melde eine andere Person an»: Namensfeld einblenden
+    document.getElementById('forOtherCheckbox').addEventListener('change', function() {
+      document.getElementById('forOtherField').hidden = !this.checked;
+    });
+
+    // Vorauswahl: Wer von einer Angebotsseite zur Anmeldung geht, bringt das Angebot mit
+    const WAHL = { adhs: 'adhs', ass: 'ass', neurodegeneration: 'demenz', hirnschaedigung: 'hirnschaedigung', therapie: 'therapie' };
+    document.addEventListener('click', function(e) {
+      const a = e.target.closest('a[href], button[data-target]');
+      if (!a) return;
+      const ziel = a.getAttribute('data-target') || a.getAttribute('href') || '';
+      if (!/(^|\/)anmeldung\/?$/.test(ziel)) return;
+      const sec = document.querySelector('section.page.is-active');
+      try {
+        if (sec && WAHL[sec.id]) sessionStorage.setItem('lp-wahl', WAHL[sec.id]);
+        else if (sec && sec.id !== 'anmeldung') sessionStorage.removeItem('lp-wahl');
+      } catch (err) {}
     });
 
     // Links im Formular, die auf die Seite führen, schliessen das Formular
@@ -306,7 +359,8 @@
     // --- Open wizard buttons
     document.querySelectorAll('[data-wizard-open]').forEach(btn => {
       btn.addEventListener('click', function() {
-        const prefill = this.dataset.prefill;
+        let prefill = this.dataset.prefill;
+        try { prefill = prefill || sessionStorage.getItem('lp-wahl') || ''; } catch (err) {}
         openWizard(prefill);
       });
     });
@@ -321,6 +375,8 @@
     document.getElementById('openDsg').addEventListener('click', function(e) {
       e.preventDefault();
       agbModal.classList.add('is-open');
+      const ds = document.getElementById('agbDatenschutz');
+      ds.scrollIntoView({ block: 'start' }); ds.focus({ preventScroll: true });
     });
     agbClose.addEventListener('click', function() {
       agbModal.classList.remove('is-open');

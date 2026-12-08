@@ -2999,3 +2999,58 @@ mark.check::after {
     break-after: avoid;
   }
 }
+
+/* ===== v40: Formular mit neuen Fällen, Seite für Zuweisende ===== */
+.wizard [hidden] {
+  display: none !important;
+}
+.wiz-aside {
+  font-size: 0.875rem;
+  color: var(--ink);
+  margin: 1.5rem 0 0;
+}
+.wiz-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  align-items: center;
+}
+.wiz-fieldset legend {
+  float: left;
+  width: 100%;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+.wiz-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1rem;
+  color: var(--primary);
+  cursor: pointer;
+  min-height: 1.75rem;
+}
+.wiz-radio input {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.wiz-checkbox-plain {
+  font-size: 1rem;
+  margin-top: 0;
+}
+.hero-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
