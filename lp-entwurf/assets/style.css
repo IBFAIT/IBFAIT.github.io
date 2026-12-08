@@ -2878,3 +2878,35 @@ a.nav-sublink {
 body:has(#anmeldung) .mobile-cta-bar {
   display: none;
 }
+
+/* ---------- v29: Stellen, die Denise und Moritz noch klären müssen ---------- */
+mark.check {
+  padding: 0 0.15em;
+  background: #ffe45c;
+  color: #000;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+mark.check strong,
+mark.check a {
+  color: #000;
+}
+mark.check::after {
+  content: "zu prüfen";
+  margin-left: 0.4em;
+  padding: 0 0.3em;
+  border: 1px solid #000;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+/* ---------- v31: Sprachhinweis im Kopf der Übersicht ---------- */
+.page-intro .lead-note {
+  margin: 1rem 0 0;
+  color: var(--accent-on-dark);
+}
