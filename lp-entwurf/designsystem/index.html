@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designsystem (Entwurf) | Neuropsychologische Praxis Long &amp; Partners</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  @font-face { font-family: 'Crimson Pro'; font-weight: 100 900; font-display: swap; src: url(../assets/fonts/crimson-pro-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Crimson Pro'; font-style: italic; font-weight: 100 900; font-display: swap; src: url(../assets/fonts/crimson-pro-latin-500-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Geist'; font-weight: 500; font-display: swap; src: url(../assets/fonts/geist-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Geist'; font-weight: 600; font-display: swap; src: url(../assets/fonts/geist-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Geist'; font-weight: 600; font-display: swap; src: url(../assets/fonts/geist-latin-600-normal.woff2) format('woff2'); }
+  :root {
+    --primary: #710935; --primary-pressed: #58072A; --ink: #322B2E; --on-primary: #FFFFFF; --on-primary-soft: #F5F1EB; --accent-on-dark: #D9BE9A;
+    --bg: #F5F1EB; --surface: #FAF7F2; --surface-card: #FFFFFF; --surface-accent: #EFE6D5;
+    --accent: #B8915C; --line: #E5DDD0; --line-strong: #C9BEA8; --error: #B42318;
+    --font-display: 'Crimson Pro', Georgia, serif; --font-body: 'Geist', system-ui, sans-serif;
+    --text-h1-home: clamp(2.25rem, 6.2vw, 4.75rem); --text-h1: clamp(2.25rem, 4.6vw, 3.5rem); --text-h2: 2.125rem; --text-h3: 1.5rem; --text-h4: 1.25rem; --text-lead: 1.375rem;
+    --text-body: 1.125rem; --text-small: 1rem; --text-label: 0.875rem; --text-number: 1.625rem;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+    --radius: 2px; --motion-fast: 150ms; --max-content: 1240px; --gutter: clamp(1.25rem, 4vw, 2.5rem); --measure: 64ch;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); font-weight: 500; font-size: var(--text-body); line-height: 1.6; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .container { max-width: var(--max-content); margin: 0 auto; padding: 0 var(--gutter); }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--ink); font-weight: 500; overflow-wrap: break-word; }
+  h1 { font-size: var(--text-h1); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+  h2 { font-size: var(--text-h2); line-height: 1.2; margin-bottom: var(--space-4); }
+  h3 { font-size: var(--text-h4); line-height: 1.3; margin-bottom: var(--space-2); }
+  p { margin-bottom: var(--space-3); max-width: var(--measure); }
+  a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .label { font-size: var(--text-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.4; }
+  .lead { font-family: var(--font-display); font-size: var(--text-lead); font-weight: 500; line-height: 1.45; }
+  .small { font-size: var(--text-small); line-height: 1.5; }
+  header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+  header.top .container { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding-top: var(--space-4); padding-bottom: var(--space-4); flex-wrap: wrap; }
+  .brand { font-family: var(--font-display); font-size: 1.5rem; color: var(--primary); line-height: 1.2; text-decoration: none; }
+  .brand small { display: block; font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+  .brand .amp { font-style: italic; color: var(--accent); }
+  .band { background: var(--primary); padding: clamp(2.5rem, 6vw, 5rem) 0; }
+  .band .label { color: var(--accent-on-dark); margin-bottom: var(--space-5); }
+  .band h1 { color: var(--on-primary); max-width: 24ch; margin-bottom: var(--space-5); }
+  .band .lead { color: var(--on-primary-soft); max-width: 60ch; margin-bottom: var(--space-6); }
+  .band .note { color: var(--accent-on-dark); font-size: var(--text-small); margin: var(--space-4) 0 0; }
+  .band .btn-primary { background: var(--bg); color: var(--primary); }
+  .band .btn-primary:hover { background: #fff; }
+  .band .btn-secondary { color: #fff; border-color: rgba(255,255,255,.55); }
+  .band :focus-visible { outline-color: #fff; }
+  .facts { display: grid; gap: 0; padding: var(--space-6) 0 var(--space-7); margin: 0; }
+  .facts > div { padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+  .facts dt { font-size: var(--text-label); line-height: 1.4; }
+  .facts dd { font-size: var(--text-small); line-height: 1.5; }
+  @media (min-width: 1000px) { .facts { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-6); } .facts > div { border-top: 2px solid var(--primary); padding: var(--space-4) 0 0; } }
+  section { padding: var(--space-8) 0; border-top: 1px solid var(--line); }
+  section.tint { background: var(--surface-accent); }
+  section > .container > .label { margin-bottom: var(--space-2); }
+  .grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin-top: var(--space-5); }
+  .grid-2, .grid-3 { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); margin-top: var(--space-5); }
+  @media (min-width: 900px) { .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .swatch { border: 1px solid var(--line); background: var(--surface-card); border-radius: var(--radius); }
+  .swatch i { display: block; height: 72px; border-bottom: 1px solid var(--line); }
+  .swatch div { padding: var(--space-3) var(--space-4); font-size: var(--text-small); line-height: 1.4; }
+  .swatch b { display: block; font-weight: 600; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 0.875rem; font-weight: 400; }
+  .btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: var(--space-3) var(--space-5); font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; border-radius: var(--radius); border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: background var(--motion-fast) ease, border-color var(--motion-fast) ease; }
+  .btn-primary { background: var(--primary); color: var(--on-primary-soft); }
+  .btn-primary:hover { background: var(--primary-pressed); }
+  .btn-secondary { background: transparent; color: var(--primary); border-color: var(--line-strong); }
+  .btn-secondary:hover { border-color: var(--primary); }
+  .row { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; margin-top: var(--space-4); }
+  .link-arrow { font-size: var(--text-small); font-weight: 600; text-decoration: none; color: var(--primary); }
+  a.link-arrow:hover { text-decoration: underline; }
+  .card { background: var(--surface-card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-5); display: flex; flex-direction: column; }
+  @media (min-width: 900px) { .card { padding: var(--space-6); } }
+  .card p { font-size: var(--text-small); line-height: 1.5; }
+  a.card { text-decoration: none; color: inherit; transition: border-color var(--motion-fast) ease; }
+  a.card:hover { border-color: var(--primary); }
+  a.card .link-arrow { margin-top: auto; padding-top: var(--space-4); }
+  .person { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-5); align-items: start; text-decoration: none; color: inherit; max-width: 620px; margin-top: var(--space-5); }
+  @media (min-width: 700px) { .person { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-6); } }
+  .person img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.8); }
+  .person .name { display: block; font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.25; }
+  .person .small { display: block; margin-top: var(--space-1); }
+  .person .bio { display: block; font-size: var(--text-small); line-height: 1.55; margin-top: var(--space-3); }
+  .person .link-arrow { display: inline-block; margin-top: var(--space-3); }
+  .notice { background: var(--surface-card); border-left: 3px solid var(--accent); padding: var(--space-4) var(--space-5); font-size: var(--text-small); line-height: 1.5; max-width: var(--measure); }
+  .notice strong { font-weight: 600; }
+  .haltung { background: var(--surface-accent); padding: var(--space-6); max-width: 760px; margin-top: var(--space-5); }
+  .haltung .label { margin-bottom: var(--space-3); }
+  .haltung p { font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.45; margin: 0; }
+  .steps { margin-top: var(--space-5); border-top: 1px solid var(--line); max-width: 760px; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-4); padding: var(--space-5) 0; border-bottom: 1px solid var(--line); }
+  .step-num { font-family: var(--font-display); font-size: var(--text-number); line-height: 1; }
+  .step p { font-size: var(--text-small); margin: 0; }
+  details { border-bottom: 1px solid var(--line); max-width: 760px; }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: var(--space-4) 0; font-family: var(--font-display); font-size: var(--text-h4); line-height: 1.3; display: flex; justify-content: space-between; gap: var(--space-4); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--font-body); color: var(--primary); }
+  details[open] summary::after { content: "–"; }
+  details p { font-size: var(--text-small); padding-bottom: var(--space-4); }
+  .field { display: flex; flex-direction: column; gap: var(--space-2); max-width: 360px; }
+  .field label { font-size: var(--text-small); font-weight: 600; }
+  .field input { font: inherit; font-size: var(--text-small); min-height: 48px; padding: var(--space-3) var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-card); color: var(--ink); }
+  .field input[aria-invalid="true"] { border-color: var(--error); }
+  .field .err { font-size: var(--text-small); color: var(--error); }
+  .type-row { display: grid; grid-template-columns: 1fr; gap: var(--space-2); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  @media (min-width: 900px) { .type-row { grid-template-columns: 200px 1fr; gap: var(--space-5); } }
+  .type-row .meta { font-size: var(--text-small); line-height: 1.4; }
+  .on-band { background: var(--primary); padding: var(--space-4) var(--space-5); }
+  .space-row { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) 0; font-size: var(--text-small); }
+  .space-row i { display: block; height: 16px; background: var(--accent); border-radius: var(--radius); }
+  footer { background: var(--ink); color: #F5F1EB; padding: var(--space-7) 0; }
+  footer .brand { color: #F5F1EB; }
+  footer .brand small { color: var(--accent-on-dark); }
+  footer .brand .amp { color: var(--accent-on-dark); }
+  footer p { font-size: var(--text-small); margin-top: var(--space-4); }
+  footer a { color: #F5F1EB; }
+  footer :focus-visible { outline-color: #F5F1EB; }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="container">
+    <a class="brand" href="../"><small>Neuropsychologische Praxis</small>Long <span class="amp">&amp;</span> Partners</a>
+    <a class="link-arrow" href="../">Zur Testversion →</a>
+  </div>
+</header>
+
+<main>
+  <div class="band">
+    <div class="container">
+      <div class="label">Designsystem · Entwurf 6 · 04.12.2026</div>
+      <h1>So sieht die neue Website aus</h1>
+      <p class="lead">Jede Seite beginnt mit dieser Bordeaux-Fläche. Darunter steht alles in einer einzigen Textfarbe auf hellem Grund. Diese Seite zeigt Farben, Schriften und Bausteine der Testversion v17.</p>
+      <div class="row" style="margin-top:0">
+        <button class="btn btn-primary">Abklärung anfragen →</button>
+        <button class="btn btn-secondary">Zuweiser:innen →</button>
+      </div>
+      <p class="note">Hinweise im Kopf stehen in Sand hell.</p>
+    </div>
+  </div>
+  <div class="container">
+    <dl class="facts">
+      <div><dt>Termine</dt><dd>Ein Untersuchungstermin und eine Befundbesprechung</dd></div>
+      <div><dt>Dauer</dt><dd>4–5 Stunden</dd></div>
+      <div><dt>Bericht</dt><dd>innert 14 Tagen</dd></div>
+      <div><dt>Baustein</dt><dd>Eckdaten-Zeile der Abklärungsseiten</dd></div>
+    </dl>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="label">1</div>
+      <h2>Farben</h2>
+      <p class="small">Bordeaux für Kopf, Knöpfe und Links. Eine Textfarbe auf hellem Grund. Sand nur für Linien.</p>
+      <div class="grid">
+        <div class="swatch"><i style="background:#710935"></i><div><b>Primär</b><code>#710935</code></div></div>
+        <div class="swatch"><i style="background:#58072A"></i><div><b>Primär, gedrückt</b><code>#58072A</code></div></div>
+        <div class="swatch"><i style="background:#322B2E"></i><div><b>Text, Footer</b><code>#322B2E</code></div></div>
+        <div class="swatch"><i style="background:#F5F1EB"></i><div><b>Grundfläche</b><code>#F5F1EB</code></div></div>
+        <div class="swatch"><i style="background:#FAF7F2"></i><div><b>Fläche erhöht</b><code>#FAF7F2</code></div></div>
+        <div class="swatch"><i style="background:#FFFFFF"></i><div><b>Fläche Karte</b><code>#FFFFFF</code></div></div>
+        <div class="swatch"><i style="background:#EFE6D5"></i><div><b>Fläche betont</b><code>#EFE6D5</code></div></div>
+        <div class="swatch"><i style="background:#B8915C"></i><div><b>Akzent (Linien)</b><code>#B8915C</code></div></div>
+        <div class="swatch"><i style="background:#D9BE9A"></i><div><b>Akzent auf dunkel</b><code>#D9BE9A</code></div></div>
+        <div class="swatch"><i style="background:#E5DDD0"></i><div><b>Linie</b><code>#E5DDD0</code></div></div>
+        <div class="swatch"><i style="background:#C9BEA8"></i><div><b>Linie kräftig</b><code>#C9BEA8</code></div></div>
+        <div class="swatch"><i style="background:#B42318"></i><div><b>Fehler</b><code>#B42318</code></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="label">2</div>
+      <h2>Schriftstufen</h2>
+      <p class="small">Titel in Crimson Pro Medium, Text in Geist. Titel 1 steht immer auf Bordeaux.</p>
+      <div style="margin-top: var(--space-5); border-top: 1px solid var(--line);">
+        <div class="type-row"><div class="meta">Titel 1, Startseite<br>36 bis 76 px</div><div class="on-band"><div style="font-family: var(--font-display); font-size: var(--text-h1-home); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; color: #fff;">Abklärungen für Erwachsene</div></div></div>
+        <div class="type-row"><div class="meta">Titel 1, Unterseiten<br>36 bis 56 px</div><div class="on-band"><h1 style="color:#fff">ADHS-Abklärung für Erwachsene</h1></div></div>
+        <div class="type-row"><div class="meta">Titel 2<br>34 px</div><div style="font-family: var(--font-display); font-size: var(--text-h2); line-height: 1.2;">Wie eine Abklärung abläuft</div></div>
+        <div class="type-row"><div class="meta">Titel 3<br>24 px</div><div style="font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.25;">Dr. phil. Denise Long</div></div>
+        <div class="type-row"><div class="meta">Titel klein<br>20 px</div><div style="font-family: var(--font-display); font-size: var(--text-h4); line-height: 1.3;">Erworbene Hirnschädigung</div></div>
+        <div class="type-row"><div class="meta">Text in Titelschrift<br>20 px</div><div style="font-family: var(--font-display); font-size: var(--text-h4); line-height: 1.4;">Montag bis Freitag, 8:30 bis 17:30 Uhr</div></div>
+        <div class="type-row"><div class="meta">Einleitung<br>22 px</div><div class="lead">Ein Untersuchungstermin und eine Befundbesprechung.</div></div>
+        <div class="type-row"><div class="meta">Text<br>18 px</div><div>Eine neuropsychologische Erstuntersuchung umfasst Anamnese, gegebenenfalls Fremdanamnese sowie die Untersuchung des kognitiven Leistungsvermögens.</div></div>
+        <div class="type-row"><div class="meta">Text klein<br>16 px</div><div class="small">Schlaganfall, Schädel-Hirn-Trauma, Hirntumor, Epilepsie, MS, Meningitis und Enzephalitis.</div></div>
+        <div class="type-row"><div class="meta">Etikett<br>14 px</div><div class="label">Für Fachpersonen</div></div>
+        <div class="type-row"><div class="meta">Zahl<br>26 px</div><div class="step-num">01</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="label">3</div>
+      <h2>Abstände</h2>
+      <p class="small">Neun Stufen. Zwischen Abschnitten stehen 64 px, in Karten 24 oder 32 px.</p>
+      <div style="margin-top: var(--space-5);">
+        <div class="space-row"><i style="width:4px"></i>4</div><div class="space-row"><i style="width:8px"></i>8</div><div class="space-row"><i style="width:12px"></i>12</div>
+        <div class="space-row"><i style="width:16px"></i>16</div><div class="space-row"><i style="width:24px"></i>24</div><div class="space-row"><i style="width:32px"></i>32</div>
+        <div class="space-row"><i style="width:48px"></i>48</div><div class="space-row"><i style="width:64px"></i>64</div><div class="space-row"><i style="width:96px"></i>96 px</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="label">4</div>
+      <h2>Knöpfe und Links</h2>
+      <p class="small">Eine Knopfgrösse, zwei Varianten. Bordeaux auf hellem Grund heisst: anklickbar.</p>
+      <div class="row">
+        <button class="btn btn-primary">Abklärung anfragen →</button>
+        <button class="btn btn-secondary">Detaillierte Tarifinformation →</button>
+        <a class="link-arrow" href="#">Mehr erfahren →</a>
+      </div>
+      <p style="margin-top: var(--space-5);">Bitte senden Sie das Formular per HIN-Mail an <a href="#">denise.long@hin.ch</a>.</p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="container">
+      <div class="label">5</div>
+      <h2>Karten</h2>
+      <p class="small">Weisse Fläche, Titel in Textfarbe. Bei klickbaren Karten ist die ganze Karte ein Link.</p>
+      <div class="grid-3">
+        <a class="card" href="#"><h3>Erworbene Hirnschädigung</h3><p>Schlaganfall, Schädel-Hirn-Trauma, Hirntumor, Epilepsie, MS, Meningitis und Enzephalitis.</p><span class="link-arrow">Mehr erfahren →</span></a>
+        <a class="card" href="#"><h3>Neurodegenerative Erkrankungen</h3><p>Demenzerkrankungen, Morbus Parkinson, frontale Verhaltenssyndrome.</p><span class="link-arrow">Mehr erfahren →</span></a>
+        <div class="card"><h3>Als Selbstzahler:in</h3><p>Nicht klickbare Karte für Preise und Inhalte, die nebeneinander stehen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="label">6</div>
+      <h2>Personen</h2>
+      <p class="small">Portrait im Format 4:5, leicht entsättigt. Auf der Startseite direkt unter dem Kopf.</p>
+      <a class="person" href="../ueber-uns/">
+        <img src="../assets/portraits/denise.jpg" alt="" width="800" height="1000">
+        <span><span class="name">Dr. phil. Denise Long</span><span class="small">Fachpsychologin für Neuropsychologie FSP</span><span class="bio">Zuvor klinische Neuropsychologin an der Rehaklinik Bellikon, seit 2021 eigene Praxis.</span><span class="link-arrow">Profil ansehen →</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="label">7</div>
+      <h2>Hervorgehobener Text</h2>
+      <p class="small">Ein weisser Hinweis mit Sandbalken und ein Kasten auf betonter Fläche für die Haltung.</p>
+      <div class="notice" style="margin-top: var(--space-5);"><strong>Hinweis:</strong> Hochsensibilität und Neurodiversität als Selbstkonzept gehören nicht zu unserem Diagnostikangebot.</div>
+      <div class="haltung"><div class="label">Unsere Arbeitshaltung</div><p>Bevor wir den Bericht schreiben, besprechen wir die Ergebnisse mit Ihnen.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="label">8</div>
+      <h2>Schritte und Fragen</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div><h3>Anamnese</h3><p>Aktuelle Beschwerden, Entwicklung, frühere Berichte.</p></div></div>
+        <div class="step"><div class="step-num">02</div><div><h3>Untersuchung</h3><p>Standardisierte Tests, je nach Fragestellung.</p></div></div>
+      </div>
+      <div style="margin-top: var(--space-7);">
+        <details><summary>Brauche ich eine ärztliche Anordnung?</summary><p>Für die Abrechnung über die Grundversicherung ja.</p></details>
+        <details><summary>Wie lange dauert eine Abklärung?</summary><p>Ein Untersuchungstermin und eine Befundbesprechung.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="label">9</div>
+      <h2>Formularfelder</h2>
+      <div class="grid-2" style="max-width: 800px;">
+        <div class="field"><label for="f1">Vorname</label><input id="f1" type="text" autocomplete="given-name"></div>
+        <div class="field"><label for="f2">E-Mail</label><input id="f2" type="email" value="name@" aria-invalid="true" aria-describedby="f2e"><span class="err" id="f2e">Bitte prüfen Sie die Adresse.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <a class="brand" href="../"><small>Neuropsychologische Praxis</small>Long <span class="amp">&amp;</span> Partners</a>
+    <p>Der Footer hat die Textfarbe als Fläche. <a href="../">Zurück zur Testversion</a></p>
+  </div>
+</footer>
+</body>
+</html>
